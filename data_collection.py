@@ -79,7 +79,7 @@ def collect_data(file_path):
 
     output = []
 
-    for text in df[text_column].dropna().head(100):
+    for text in df[text_column].dropna().head(1000):
 
         output.append({
             "text": str(text)
