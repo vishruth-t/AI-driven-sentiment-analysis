@@ -43,43 +43,17 @@ Powered by HuggingFace's RoBERTa transformer model (`cardiffnlp/twitter-roberta-
 ## 🏗 System Architecture
 
 The processing pipeline takes raw, noisy user text from CSVs or Web APIs and transforms it into structured visualizations and executive reports through seven distinct stages.
-+--------------------------------------------------------------------------+
-|                                USER INPUT                                |
-|      (Bulk CSV Upload / Single Text Entry / Live Reddit & News API)      |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                           1 & 2. DATA CLEANING                           |
-|    (Removes URLs, Handles, Hashtags, Special Symbols & Lowercases)      |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                      3. SENTIMENT ENGINE (RoBERTa)                       |
-|   (Classifies Positive/Neutral/Negative & Generates Confidence Scores)  |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                    4 & 5. INSIGHT ENGINE & ASPECT MAPPING               |
-|   (Aspect Keyword Lookup + Intensity Multipliers [1.5x] + Aggregation)  |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                           6. REPORT GENERATOR                            |
-|  (Computes Brand Perception Score & Identifies Strengths & Weaknesses)  |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                          7. STREAMLIT DASHBOARD                          |
-| (Displays Pie Charts, Aspect Bar Graphs, Perception Gauges & Trend Lines)|
-+--------------------------------------------------------------------------+
 
+```mermaid
+flowchart TD
+    A["<b>USER INPUT</b><br/>(Bulk CSV Upload / Single Text Entry / Live Reddit & News API)"] --> B
+    B["<b>1 & 2. DATA CLEANING</b><br/>(Removes URLs, Handles, Hashtags, Special Symbols & Lowercases)"] --> C
+    C["<b>3. SENTIMENT ENGINE (RoBERTa)</b><br/>(Classifies Positive/Neutral/Negative & Generates Confidence Scores)"] --> D
+    D["<b>4 & 5. INSIGHT ENGINE & ASPECT MAPPING</b><br/>(Aspect Keyword Lookup + Intensity Multipliers [1.5x] + Aggregation)"] --> E
+    E["<b>6. REPORT GENERATOR</b><br/>(Computes Brand Perception Score & Identifies Strengths & Weaknesses)"] --> F
+    F["<b>7. STREAMLIT DASHBOARD</b><br/>(Displays Pie Charts, Aspect Bar Graphs, Perception Gauges & Trend Lines)"]
+```
 ---
-
 ## ⚙️ Seven-Module Pipeline
 
 1. **Data Collection Module:** Pulls raw feedback from local CSV files, direct text input, or external APIs (Reddit comments and News feeds).
